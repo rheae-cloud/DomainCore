@@ -1,0 +1,6 @@
+{
+  "name": "Domain Marketplace & Registrar",
+  "description": "A premium domain marketplace and registration platform with AI-simulated marketplace and registrar results.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

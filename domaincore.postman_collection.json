@@ -1,0 +1,327 @@
+{
+	"info": {
+		"_postman_id": "89638770-f59e-4fce-a4a9-524e3eea3bb9",
+		"name": "DomainCore Discovery API Simulation",
+		"description": "Interactive API endpoints mimicking a real-life production environment for DomainCore Domain Search, Shortlists, Registrations, Offers, and Bids.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "System",
+			"item": [
+				{
+					"name": "Health Check & Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/system/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"system",
+								"health"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Domain Search",
+			"item": [
+				{
+					"name": "Search Domain Variations",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"quantum\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/search",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"search"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Shortlist Management",
+			"item": [
+				{
+					"name": "Get Shortlist",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/shortlist",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"shortlist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add to Shortlist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"domain_name\": \"quantumflow.com\",\n    \"type\": \"registrar\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/shortlist",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"shortlist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Vote on Shortlisted Domain",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"sl-demo-1\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/shortlist/vote",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"shortlist",
+								"vote"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove from Shortlist",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/shortlist/sl-demo-1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"shortlist",
+								"sl-demo-1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Domain Transactions",
+			"item": [
+				{
+					"name": "Register / Purchase Domain",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"domain_name\": \"quantumflow.com\",\n    \"years\": 2,\n    \"payment_method\": \"Credit Card (Stripe)\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/domains/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"domains",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Offer on Premium Domain",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"domain_name\": \"quantum.com\",\n    \"offer_usd\": 5000,\n    \"email\": \"buyer@domaincore.com\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/domains/offer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"domains",
+								"offer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Place Auction Bid",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"domain_name\": \"quantumhq.com\",\n    \"bid_usd\": 450\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/domains/bid",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"domains",
+								"bid"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Account Management",
+			"item": [
+				{
+					"name": "Get All Dummy Accounts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check If Account Exists",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/accounts/john.doe@domaincore.com",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"accounts",
+								"john.doe@domaincore.com"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://ais-pre-5ubhwimmoaczqltic4nerc-93670998598.asia-southeast1.run.app",
+			"type": "string"
+		}
+	]
+}
